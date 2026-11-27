@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectIt</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <div class="brand-wrap">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="app-title">ConnectIt</h1>
+      </div>
+      <div class="key-status" id="key-status"><span class="pulse"></span><span id="key-status-text">Free mode</span></div>
+    </header>
+
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="current" role="tab" aria-selected="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Current
+      </button>
+      <button class="tab-btn" data-tab="recent" role="tab" aria-selected="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Recent
+      </button>
+      <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <!-- ── CURRENT TAB ── -->
+    <section class="tab-content active" id="tab-current">
+
+      <div class="alert hidden" id="page-warning">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Open a LinkedIn profile (<code>/in/…</code>) to write a tailored message.</span>
+      </div>
+
+      <div class="card profile-card hidden" id="profile-section">
+        <div class="profile-top-row">
+          <div class="profile-name" id="profile-name"></div>
+          <span class="profile-badge">Target</span>
+        </div>
+        <div class="profile-headline" id="profile-headline"></div>
+        <div class="profile-company" id="profile-company"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="message-type">Goal</label>
+          <div class="select-wrapper">
+            <select id="message-type" class="field-select">
+              <option value="Networking">Networking</option>
+              <option value="Job">Job opportunity</option>
+              <option value="Referral">Referral request</option>
+              <option value="Collaboration">Collaboration</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="tone">Tone</label>
+          <div class="select-wrapper">
+            <select id="tone" class="field-select">
+              <option value="Formal">Executive formal</option>
+              <option value="Neutral" selected>Warm &amp; natural</option>
+              <option value="Casual">Conversational</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-toggle">
+        <button type="button" class="btn-3d mode-btn active" id="mode-simple">
+          <span class="button_top">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Quick
+          </span>
+        </button>
+        <button type="button" class="btn-3d mode-btn" id="mode-deep">
+          <span class="button_top">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Deep (3 layers)
+          </span>
+        </button>
+      </div>
+
+      <!-- Quick mode -->
+      <div id="simple-mode-ui">
+        <button type="button" id="scrape-btn" class="btn-3d btn-3d-primary btn-full">
+          <span class="button_top">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            <span id="btn-label">Scrape &amp; generate</span>
+            <span id="btn-spinner" class="spinner hidden"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Deep mode -->
+      <div id="deep-mode-ui" class="hidden">
+        <div class="card pipeline-panel">
+          <div class="pipeline-header">How Deep mode works</div>
+          <div class="layer-row">
+            <div class="layer-badge l1">1</div>
+            <div class="layer-info">
+              <div class="layer-title">Profile structuring</div>
+              <div class="layer-desc">Role, tenure and key skills</div>
+            </div>
+            <div class="layer-status-wrap"><div class="status-dot" id="l1-dot"></div><span class="layer-status-text" id="l1-text">Ready</span></div>
+          </div>
+          <div class="layer-row">
+            <div class="layer-badge l2">2</div>
+            <div class="layer-info">
+              <div class="layer-title">Hook extraction</div>
+              <div class="layer-desc">Finds real conversation starters</div>
+            </div>
+            <div class="layer-status-wrap"><div class="status-dot" id="l2-dot"></div><span class="layer-status-text" id="l2-text">Ready</span></div>
+          </div>
+          <div class="layer-row">
+            <div class="layer-badge l3">3</div>
+            <div class="layer-info">
+              <div class="layer-title">Human copywriter</div>
+              <div class="layer-desc">Writes it so it doesn't read like a template</div>
+            </div>
+            <div class="layer-status-wrap"><div class="status-dot" id="l3-dot"></div><span class="layer-status-text" id="l3-text">Waiting</span></div>
+          </div>
+        </div>
+
+        <div class="card hooks-panel hidden" id="hooks-panel">
+          <div class="hooks-label">Hooks found</div>
+          <div id="hooks-list"></div>
+        </div>
+
+        <div class="stack">
+          <button type="button" id="enrich-btn" class="btn-3d btn-3d-primary btn-full">
+            <span class="button_top">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span id="enrich-label">1. Scrape &amp; find hooks</span>
+              <span id="enrich-spinner" class="spinner hidden"></span>
+            </span>
+          </button>
+          <button type="button" id="deep-generate-btn" class="btn-3d btn-full" disabled>
+            <span class="button_top">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span id="deep-gen-label">2. Write my message</span>
+              <span id="deep-gen-spinner" class="spinner hidden"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-bar hidden" id="status-message" role="status"></div>
+
+      <!-- Message -->
+      <div class="card message-area hidden" id="message-section">
+        <div class="message-area-header">
+          <span class="message-area-label">Your message</span>
+          <span class="char-count" id="char-count" title="LinkedIn limits connection notes (roughly 200–300 characters). Tap Shorter for invites.">0 chars</span>
+        </div>
+
+        <div class="polish-bar">
+          <span class="polish-label">Refine</span>
+          <button type="button" class="polish-chip" data-refine="shorter">Shorter</button>
+          <button type="button" class="polish-chip" data-refine="warmer">Warmer</button>
+          <button type="button" class="polish-chip" data-refine="direct">More direct</button>
+        </div>
+
+        <div class="ta-wrap">
+          <textarea id="generated-message" class="message-textarea" rows="7" spellcheck="true"></textarea>
+          <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="regenerate-btn" class="btn-3d">
+            <span class="button_top">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+              New angle
+            </span>
+          </button>
+          <button type="button" id="copy-btn" class="btn-3d btn-3d-primary">
+            <span class="button_top">
+              <svg class="ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copy-label">Copy</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── RECENT TAB ── -->
+    <section class="tab-content" id="tab-recent">
+      <div class="recent-header hidden" id="recent-actions">
+        <span class="recent-subtitle">Last 10 messages</span>
+        <button type="button" class="btn-ghost" id="clear-recent-btn">Clear all</button>
+      </div>
+      <div id="recent-list"></div>
+      <div class="empty-state" id="no-recent">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="empty-title">No messages yet</p>
+        <p class="empty-hint">Generate one from a LinkedIn profile and it's saved here automatically.</p>
+      </div>
+    </section>
+
+    <!-- ── SETTINGS TAB ── -->
+    <section class="tab-content" id="tab-settings">
+      <div class="settings-form">
+
+        <div class="card api-box">
+          <div class="box-header">
+            <span class="box-title">AI key <span class="optional">optional</span></span>
+            <span class="provider-pill" id="detected-provider">Auto-detect</span>
+          </div>
+          <div class="box-desc">Paste an <strong>Anthropic</strong>, <strong>OpenAI</strong>, <strong>Groq</strong> or <strong>Gemini</strong> key. Leave empty to use Free mode.</div>
+          <div class="key-row">
+            <div class="key-input-wrap">
+              <input id="api-key" type="password" class="field-input" placeholder="sk-ant-… · sk-… · gsk_… · AIza…" autocomplete="off" spellcheck="false" />
+              <button type="button" class="eye-btn" id="toggle-key" aria-label="Show key" title="Show / hide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <button type="button" class="btn-3d btn-3d-primary btn-test" id="validate-btn">
+              <span class="button_top">Test</span>
+            </button>
+          </div>
+          <details class="adv">
+            <summary>Advanced: choose a model</summary>
+            <input id="api-model" type="text" class="field-input" placeholder="Leave empty for the provider default" autocomplete="off" spellcheck="false" />
+            <div class="field-hint">Defaults: Claude Haiku, GPT-4o mini, Llama 3.3 70B, Gemini Flash.</div>
+          </details>
+          <div class="key-validation-status hidden" id="key-validation-status" role="status"></div>
+        </div>
+
+        <div class="card">
+          <div class="field-group full">
+            <label class="field-label" for="user-name">Your name</label>
+            <input id="user-name" type="text" class="field-input" placeholder="e.g. Rishabh Jain" autocomplete="off" />
+          </div>
+          <div class="field-group full gap-top">
+            <label class="field-label" for="user-bio">What you do</label>
+            <textarea id="user-bio" class="field-textarea" rows="2" placeholder="e.g. AI & ML intern building agentic LLM pipelines"></textarea>
+            <div class="field-hint">Rewritten into one natural line. It's never pasted word for word.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <label class="field-label" for="resume-upload">Resume (PDF)</label>
+          <div class="file-upload-area" id="file-upload-area" tabindex="0" role="button" aria-label="Upload resume PDF">
+            <div class="upload-icon-ring">
+              <svg class="ico-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <svg class="ico-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="upload-main-text" id="file-label">Drop your resume here, or click to browse</span>
+            <span class="upload-sub-text" id="file-sub">PDF, up to 3 MB. Stays on this device.</span>
+            <input id="resume-upload" type="file" accept=".pdf,application/pdf" class="file-input" tabindex="-1" />
+          </div>
+          <div class="resume-status hidden" id="resume-status" role="status"></div>
+          <button type="button" class="btn-ghost hidden" id="remove-resume-btn">Remove resume</button>
+        </div>
+
+        <button type="button" id="save-settings-btn" class="btn-3d btn-3d-primary btn-full">
+          <span class="button_top">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save settings
+          </span>
+        </button>
+        <div class="status-bar hidden" id="settings-status" role="status"></div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script src="utils/cache.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

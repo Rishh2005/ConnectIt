@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "ConnectIt — Smart LinkedIn Outreach",
+  "version": "4.1.0",
+  "description": "Craft human, high-reply LinkedIn outreach messages in seconds. Works free, or with your own Anthropic, OpenAI, Groq or Gemini key.",
+  "permissions": ["activeTab", "storage", "tabs", "scripting"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "ConnectIt" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
